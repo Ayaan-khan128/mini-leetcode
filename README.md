@@ -1,86 +1,160 @@
-﻿# Mini LeetCode
+﻿# Mini LeetCode — Online Coding Platform
 
-A full-stack online coding practice platform built with React and Flask. Users can register, log in, solve coding problems in an editor, submit solutions, view submission history, and explore a leaderboard.
+A full-stack coding practice platform built with **React, Flask, and MySQL**. Users can create accounts, solve programming problems, submit solutions, review their submission history, and explore a leaderboard.
 
 ## Features
 
-- User registration and login with JWT-based authentication
-- Protected frontend routes
-- Monaco code editor
-- C++ and Python submission support
-- Automated test-case execution and verdicts
-- Submission history and leaderboard
-- MySQL database integration
+- **User authentication:** Registration and login using JWT-based authentication.
+- **Problem solving:** Browse programming problems and view their descriptions and test cases.
+- **Code execution:** Submit C++ and Python solutions through the Flask backend.
+- **Submission verdicts:** View execution results and solution verdicts.
+- **Submission history:** Review previous attempts.
+- **Leaderboard:** Compare coding activity with other users.
+- **Relational database:** Store user accounts, problems, test cases, and submissions in MySQL.
 
 ## Tech Stack
 
-**Frontend:** React, React Router, Monaco Editor
+| Layer | Technologies |
+|---|---|
+| Frontend | React, JavaScript, CSS |
+| Backend | Python, Flask, Flask-CORS |
+| Database | MySQL, PyMySQL |
+| Authentication | JWT, Flask-Bcrypt |
+| Code execution | C++ compiler, Python subprocess execution |
+| Configuration | Environment variables, python-dotenv |
+| Version control | Git, GitHub |
 
-**Backend:** Python, Flask, PyMySQL, Flask-Bcrypt, Flask-CORS, PyJWT
+## Architecture
 
-**Database:** MySQL
-
-**Code execution:** C++ compiler (`g++`) and Python interpreter
+```text
+React Frontend
+      |
+      | HTTP requests / JSON
+      v
+Flask REST API
+      |
+      +---- Authentication and authorization
+      |
+      +---- Problem and submission management
+      |
+      +---- Code execution runner
+      |
+      v
+    MySQL
+```
 
 ## Project Structure
 
-- `frontend/` — React application
-- `backend/` — Flask API, database access, and code runner
-- `backend/databases/schema.sql` — database schema
-- `backend/requirements.txt` — Python dependencies
-- `.env.example` — example environment configuration
-
-## Setup
-
-### 1. Configure environment variables
-
-Create a local `.env` file using `.env.example` as a reference. Fill in your own local values. Do not commit `.env` or real credentials.
-
-Check `backend/app.py` and `backend/databases/models.py` for the expected configuration.
-
-### 2. Install backend dependencies
-
-From the project root:
-
-```powershell
-python -m venv backend\.venv
-backend\.venv\Scripts\Activate.ps1
-pip install -r backend\requirements.txt
+```text
+mini-leetcode/
+├── backend/
+│   ├── app.py
+│   ├── databases/
+│   │   ├── models.py
+│   │   └── schema.sql
+│   ├── executor/
+│   │   ├── runner.py
+│   │   └── run.cpp
+│   └── requirements.txt
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── services/
+│   │   └── utils/
+│   ├── package.json
+│   └── package-lock.json
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-Configure MySQL and initialize the database using `backend/databases/schema.sql`. Make sure your database name and credentials match your local `.env`.
+## Run Locally
 
-### 3. Start the backend
+### Prerequisites
 
-```powershell
-cd backend
-python app.py
+- Python 3
+- Node.js and npm
+- MySQL Server
+- A C++ compiler such as `g++` for C++ submissions
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Ayaan-khan128/mini-leetcode.git
+cd mini-leetcode
 ```
 
-### 4. Install and start the frontend
+### 2. Configure environment variables
 
-Open another terminal at the project root:
+Copy `.env.example` to `.env` in the project root and replace the placeholder values with your local configuration.
+
+Never commit your real `.env` file or expose your database password or JWT secret.
+
+### 3. Set up the database
+
+Start MySQL and run the schema script against your local MySQL server:
+
+```bash
+mysql -u root -p < backend/databases/schema.sql
+```
+
+Use the database username and password configured in your `.env` file. The schema creates the required tables and inserts a sample problem.
+
+### 4. Install backend dependencies
+
+```bash
+python -m venv backend/venv
+```
+
+Activate the environment on Windows:
 
 ```powershell
+.\backend\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+Start the Flask backend from the project root:
+
+```bash
+python backend/app.py
+```
+
+### 5. Install and start the frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
 npm start
 ```
 
-Use the local frontend URL printed by the development server.
+The React development server typically opens at `http://localhost:3000`. Use the backend address configured by the frontend API service.
 
 ## Security Notice
 
-This is a learning and portfolio project. The code runner executes submitted C++ and Python programs on the host machine. A timeout alone is not a security sandbox. Do not expose the runner to untrusted users or deploy it publicly until code execution is isolated with appropriate operating-system/container restrictions, resource limits, and network/filesystem controls.
+**This project is intended for local development and demonstration.**
 
-Use local development credentials only. Review environment variables and configuration before deployment.
+The code execution runner launches submitted programs on the host system. A timeout alone does not provide adequate isolation. Do not expose the runner to untrusted users or deploy it as a public coding service without implementing a proper sandbox, resource limits, filesystem and network restrictions, and process isolation.
 
-## Current Limitations
+Use local development credentials and keep secrets out of version control.
 
-- Execution time and memory figures are approximate.
-- Runtime behavior can vary by operating system.
-- The code execution service needs additional isolation before production use.
+## Future Improvements
 
-## License
+- Isolated execution using containers or another secure sandbox.
+- CPU, memory, process, and execution-time limits.
+- More comprehensive automated backend and frontend tests.
+- Improved problem filtering and user progress tracking.
+- Deployment with secure configuration and monitoring.
 
-Add a license before redistributing this project.
+## Author
+
+**Ayaan Saeed Khan**
+
+- GitHub: [Ayaan-khan128](https://github.com/Ayaan-khan128)
