@@ -1,0 +1,47 @@
+﻿# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node and React
+node_modules/
+build/
+dist/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Compiled C++
+*.exe
+*.out
+*.o
+
+# Temporary coding submissions
+submissions/temp_executable
+submissions/temp_code.cpp
+backend/submissions/temp.cpp
+
+# UUID-named temporary C++ submission files
+backend/[0-9a-fA-F][0-9a-fA-F]*-[0-9a-fA-F-]*.cpp
+
+# UUID-named temporary Python submission files
+backend/[0-9a-fA-F][0-9a-fA-F]*-[0-9a-fA-F-]*.py
+
+# Unneeded root-level npm files
+/package.json
+/package-lock.json

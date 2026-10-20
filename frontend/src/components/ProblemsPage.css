@@ -1,0 +1,114 @@
+.problems-page {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.problems-header {
+  padding: 24px 8%;
+  border-bottom: 1px solid #334155;
+}
+
+.problems-header h1 {
+  margin: 0;
+  color: #22c55e;
+}
+
+.problems-header p {
+  color: #94a3b8;
+}
+
+.problems-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.problem-count {
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+.difficulty-section {
+  margin: 28px 0;
+}
+
+.difficulty-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #334155;
+}
+
+.difficulty-title span {
+  font-size: 14px;
+  color: #94a3b8;
+  font-weight: normal;
+}
+
+.difficulty-title.easy,
+.problem-difficulty.easy {
+  color: #22c55e;
+}
+
+.difficulty-title.medium,
+.problem-difficulty.medium {
+  color: #fbbf24;
+}
+
+.difficulty-title.hard,
+.problem-difficulty.hard {
+  color: #f87171;
+}
+
+.problem-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 16px;
+  color: #e2e8f0;
+  text-decoration: none;
+  border-bottom: 1px solid #1e293b;
+  transition: background 0.2s;
+}
+
+.problem-row:hover {
+  background: #1e293b;
+}
+
+.problem-number {
+  width: 28px;
+  color: #64748b;
+}
+
+.problem-name {
+  flex: 1;
+}
+
+.problem-difficulty {
+  min-width: 65px;
+  font-size: 14px;
+}
+
+.problem-arrow {
+  font-size: 25px;
+  color: #64748b;
+}
+
+.problems-message {
+  padding: 30px;
+  color: #e2e8f0;
+}
+
+@media (max-width: 600px) {
+  .problem-row {
+    gap: 10px;
+    padding: 14px 8px;
+  }
+
+  .problem-difficulty {
+    min-width: auto;
+    font-size: 12px;
+  }
+}

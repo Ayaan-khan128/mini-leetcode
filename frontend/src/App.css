@@ -1,0 +1,265 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  margin-right:150px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+textarea {
+  width: 100%;
+  height:300px;
+  background: #020617;
+  color: #22c55e;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: monospace;
+  overflow-y:scroll;
+
+}
+.code-editor-wrapper {
+  width: 120%;
+  height: 340px;
+  overflow-y: auto;
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.code-editor-wrapper textarea {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+
+  background: #020617;
+  color: #22c55e;
+  border: none;
+  outline: none;
+  padding: 10px;
+
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.5;
+
+  resize: none;
+  overflow: visible;
+}
+
+
+button {
+  background: #22c55e;
+  border: none;
+  padding: 10px 16px;
+  margin-right: 150px;
+  margin-top:10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: black;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+.result-box {
+  background: #03071b;
+  padding: 10px;
+  border-radius: 8px;
+  color: #38bdf8;
+}
+
+.history-item {
+  padding: 8px;
+  border-bottom: 1px solid #334155;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  color: white;
+  padding: 15px 20px;
+}
+
+.header button {
+  margin-left: 10px;
+  padding: 6px 10px;
+  border: none;
+  background: #ef4444;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.main-layout {
+  display: flex;
+  height: 70vh;
+  justify-content:space-between;
+}
+
+
+
+.left-panel {
+  width: 40%;
+  margin-right:70px;
+  padding: 20px;
+  justify-content:right;
+  background: #0f172a;
+  color: white;
+  overflow-y: auto;
+  transform:translateX(-10px);
+}
+
+
+.right-panel {
+  width: 60%;
+  justify-content:left;
+  padding: 20px;
+  transform:translateX(20px);
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;              /* space between buttons */
+  justify-content: left; /* center horizontally */
+  margin-top: 15px;
+  padding-right:20px;
+}
+
+.button-group button {
+  padding: 5px 50px;
+  border-radius: 6px;
+  border: none;
+  background: #22c55e;
+  color: rgb(29, 15, 15);
+  cursor: pointer;
+}
+.button-group button:hover {
+  background: #16a34a;
+}
+
+.tabs {
+  display: flex;
+  justify-content:center;
+  gap: 40px;
+  margin-top: 15px;
+  margin-bottom:10px;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: none;
+  background: #1e293b;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.tabs button:hover {
+  background: #334155;
+}
+
+.tabs button.active {
+  background: #22c55e;
+}
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #22c55e;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  animation: spin 1s linear infinite;
+  margin-top: 10px;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.example-box {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.example-box strong {
+  font-size: 16px;
+}
+
+.example-box p {
+  margin: 8px 0 4px;
+}
+
+.example-box pre {
+  background: #111827;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-family: monospace;
+}
+.test-case-container {
+  margin-top: 10px;
+}
+
+.test-case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+}
+
+.test-passed {
+  background: #22c55e;
+}
+
+.test-failed {
+  background: #ef4444;
+}
+
+.test-error {
+  background: #f59e0b;
+}
+
+.test-case-details {
+  background: #020617;
+  padding: 15px;
+  border-radius: 0 0 8px 8px;
+  border: 1px solid #334155;
+  color: white;
+}
+
+.test-case-details h4 {
+  margin-bottom: 6px;
+}
+
+.test-case-details pre {
+  background: #111827;
+  padding: 12px;
+  border-radius: 6px;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}

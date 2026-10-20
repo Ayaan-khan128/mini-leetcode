@@ -1,0 +1,6 @@
+﻿Flask
+PyMySQL
+Flask-Cors
+Flask-Bcrypt
+PyJWT
+python-dotenv
